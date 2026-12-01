@@ -347,7 +347,7 @@ a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 #hero > h2{ font-family: var(--serif); font-weight: 400 !important; }
 .hero-sub{ font-family: var(--serif); font-weight: 400; }
 /* why it matters */
-.pf-why .pf-text{ font-family: var(--serif); font-weight: 400; }
+.pf-why .pf-text{ font-family: var(--sans); font-weight: 400; }
 /* navigation */
 .topnav-name, .nav-btn{ font-weight: 500; }
 /* buttons and links */

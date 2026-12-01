@@ -13,15 +13,20 @@
   h1.section-title{ font-family: var(--serif); font-weight: 700; font-size: 30px; margin-bottom: 12px; }
   .pf-lede{ font-size: 16px; color: var(--ink-soft); margin: -12px 0 30px; }
 
-  .pf-menu{ margin-bottom: 18px; }
-  .pf-menu-label{ font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-bottom: 8px; }
-  .pf-menu ol{ list-style: none; border-bottom: 1px solid var(--rule); }
-  .pf-menu a{ display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-size: 15px; }
-  .pf-menu a:hover, .pf-menu a:focus-visible{ color: var(--accent); }
-  .pf-menu-n{ color: var(--accent); font-weight: 600; }
-  .pf-menu-k{ font-size: 12.5px; color: var(--ink-soft); }
+  :root{ --hdr-h: 110px; }
 
-  .pf-entry{ padding: 46px 0 34px; border-top: 1px solid var(--ink); margin-top: 34px; scroll-margin-top: 84px; }
+  /* project list: a slim second row of the top bar, always in view */
+  .pf-menu{ background: #fff; border-bottom: 1px solid var(--rule); }
+  .pf-menu ol{ list-style: none; display: flex; gap: 0 30px; max-width: 1360px; margin: 0 auto; padding: 0 28px; overflow-x: auto; position: relative; scrollbar-width: none; }
+  .pf-menu ol::-webkit-scrollbar{ display: none; }
+  .pf-menu li{ flex: 0 0 auto; }
+  .pf-menu a{ display: flex; align-items: center; gap: 7px; height: 42px; border-bottom: 2px solid transparent; color: var(--ink); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .pf-menu a:hover, .pf-menu a:focus-visible{ color: var(--accent); }
+  .pf-menu a:focus-visible{ outline: 2px solid var(--accent); outline-offset: -4px; }
+  .pf-menu a[aria-current="true"]{ color: var(--accent); border-bottom-color: var(--accent); }
+  .pf-menu-n{ color: var(--accent); font-weight: 700; }
+
+  .pf-entry{ padding: 46px 0 34px; border-top: 1px solid var(--ink); margin-top: 34px; scroll-margin-top: calc(var(--hdr-h) + 14px); }
   .pf-kicker{ font-size: 12.5px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
   .pf-title{ font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
   .pf-sub{ font-size: 15px; color: var(--ink-soft); }
@@ -47,9 +52,11 @@
   .pf-soon-desc{ font-size: 14.5px; color: var(--ink-soft); }
 
   .pf-cols{ display: block; }
+  @media (min-width: 1800px){ .pf-menu ol{ max-width: 1640px; } }
+  @media (max-width: 1139px){ .pf-menu ol{ -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); } }
+  @media (max-width: 640px){ .pf-menu ol{ gap: 0 24px; padding: 0 12px; } }
+  section#work:not(#hero){ padding-top: calc(var(--hdr-h) + 14px); }
   @media (min-width: 1100px){
-    .pf-menu ol{ display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: 56px; border-bottom: none; }
-    .pf-menu li:nth-child(3) a, .pf-menu li:nth-child(6) a{ border-bottom: 1px solid var(--rule); }
     .pf-cols{ display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-areas: "intro art" "why art"; grid-template-rows: auto 1fr; column-gap: 56px; align-items: start; }
     .pf-cols .pf-text{ max-width: none; }
     .pf-intro{ grid-area: intro; }
@@ -59,13 +66,30 @@
   }
 
   @media (max-width: 640px){
-    .pf-menu a{ grid-template-columns: 22px 1fr; }
-    .pf-menu-k{ display: none; }
     .pf-art{ grid-template-columns: 1fr; }
     .pf-thumb{ order: -1; }
     .pf-art.no-img .pf-btn, .pf-btn{ display: block; margin: 0 0 8px; }
     .pf-soon-row{ grid-template-columns: 1fr; gap: 4px; }
   }
+
+  /* alternate projects in dark teal */
+  article.pf-entry:nth-of-type(even){ background: var(--teal-dark); color: #fff; border-top-color: var(--teal-dark); border-radius: 4px; margin-left: -36px; margin-right: -36px; padding-left: 36px; padding-right: 36px; }
+  article.pf-entry:nth-of-type(even) .pf-title, article.pf-entry:nth-of-type(even) .pf-text{ color: #fff; }
+  article.pf-entry:nth-of-type(even) .pf-kicker, article.pf-entry:nth-of-type(even) .pf-sub, article.pf-entry:nth-of-type(even) .pf-meta, article.pf-entry:nth-of-type(even) .pf-label, article.pf-entry:nth-of-type(even) .pf-art-type{ color: var(--teal-text); }
+  article.pf-entry:nth-of-type(even) .pf-art{ background: rgba(0,0,0,.20); border-color: rgba(255,255,255,.22); }
+  article.pf-entry:nth-of-type(even) .pf-thumb{ border-color: rgba(255,255,255,.3); }
+  article.pf-entry:nth-of-type(even) .pf-btn{ color: #fff; border-color: var(--teal-light); }
+  article.pf-entry:nth-of-type(even) .pf-btn:hover, article.pf-entry:nth-of-type(even) .pf-btn:focus-visible{ background: var(--teal-light); color: var(--teal-dark); }
+  article.pf-entry:nth-of-type(even) .pf-top{ color: var(--teal-text); border-bottom-color: rgba(169,214,216,.5); }
+  @media (max-width: 640px){ article.pf-entry:nth-of-type(even){ margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } }
+
+  /* Upcoming works continues the teal alternation */
+  #in-progress{ background: var(--teal-dark); color: #fff; border-top-color: var(--teal-dark); border-radius: 4px; margin-left: -36px; margin-right: -36px; padding-left: 36px; padding-right: 36px; }
+  #in-progress .pf-label, #in-progress .pf-kicker, #in-progress .pf-soon-desc, #in-progress .pf-top{ color: var(--teal-text); }
+  #in-progress .pf-soon-name{ color: #fff; }
+  #in-progress .pf-soon-row{ border-top-color: rgba(255,255,255,.25); }
+  #in-progress .pf-top{ border-bottom-color: rgba(169,214,216,.5); }
+  @media (max-width: 640px){ #in-progress{ margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } }
 </style>
 </head>
 <body>
@@ -79,6 +103,16 @@
       <a class="nav-btn" href="contact.html">Get in touch</a>
     </div>
   </div>
+    <nav class="pf-menu" id="portfolio-menu" aria-label="Portfolio entries">
+      <ol>
+        <li><a href="#entry-1" title="Between the Chamber and the Window"><span class="pf-menu-n">1</span>Internship article</a></li>
+        <li><a href="#entry-2" title="Peace Lab Project"><span class="pf-menu-n">2</span>Program proposal</a></li>
+        <li><a href="#entry-3" title="Making Safe Decisions in the Field"><span class="pf-menu-n">3</span>Interactive training module</a></li>
+        <li><a href="#entry-4" title="AcademiaConnect"><span class="pf-menu-n">4</span>Product prototype</a></li>
+        <li><a href="#entry-5" title="Towards a Brighter Future"><span class="pf-menu-n">5</span>Opinion piece on AI in Education</a></li>
+        <li><a href="#in-progress" title="RE4M Framework Paper and the MEITE Capstone"><span class="pf-menu-n">+</span>Upcoming works</a></li>
+      </ol>
+    </nav>
 </div>
 
 <div class="wrap">
@@ -89,20 +123,8 @@
     <div class="title-rule"></div>
     <p class="pf-lede">Projects spanning AI, education, and safety. A look at the work itself, the thinking behind each project, and why it matters.</p>
 
-    <nav class="pf-menu" id="portfolio-menu" aria-label="Portfolio entries">
-      <div class="pf-menu-label">Jump to an entry</div>
-      <ol>
-      <li><a href="#entry-1"><span class="pf-menu-n">1</span><span>Between the Chamber and the Window</span><span class="pf-menu-k">Published post</span></a></li>
-      <li><a href="#entry-2"><span class="pf-menu-n">2</span><span>Peace Lab Project</span><span class="pf-menu-k">Program design</span></a></li>
-      <li><a href="#entry-3"><span class="pf-menu-n">3</span><span>Making Safe Decisions in the Field</span><span class="pf-menu-k">Interactive course</span></a></li>
-      <li><a href="#entry-4"><span class="pf-menu-n">4</span><span>AcademiaConnect</span><span class="pf-menu-k">App prototype</span></a></li>
-      <li><a href="#entry-5"><span class="pf-menu-n">5</span><span>Towards a Brighter Future</span><span class="pf-menu-k">Published article</span></a></li>
-      <li><a href="#in-progress"><span class="pf-menu-n">+</span><span>RE4M and the capstone</span><span class="pf-menu-k">Coming soon</span></a></li>
-      </ol>
-    </nav>
-
     <article class="pf-entry" id="entry-1" aria-labelledby="entry-1-title">
-      <div class="pf-kicker">1 &middot; Published post</div>
+      <div class="pf-kicker">1 &middot; Internship article</div>
       <h2 class="pf-title" id="entry-1-title">Between the Chamber and the Window</h2>
       <div class="pf-meta">Duke-UNC Rotary Peace Center · June 22, 2026</div>
 
@@ -126,7 +148,7 @@
       <a class="pf-top" href="#top">Back to top</a>
     </article>
     <article class="pf-entry" id="entry-2" aria-labelledby="entry-2-title">
-      <div class="pf-kicker">2 &middot; Program design</div>
+      <div class="pf-kicker">2 &middot; Program proposal</div>
       <h2 class="pf-title" id="entry-2-title">Peace Lab Project</h2>
       <div class="pf-sub">AI Literacy and Ethics in the Government Schools of Bihar, India</div>
       <div class="pf-meta">PUBPOL 763 · Fall 2025 · 17 pages</div>
@@ -152,7 +174,7 @@
       <a class="pf-top" href="#top">Back to top</a>
     </article>
     <article class="pf-entry" id="entry-3" aria-labelledby="entry-3-title">
-      <div class="pf-kicker">3 &middot; Interactive course</div>
+      <div class="pf-kicker">3 &middot; Interactive training module</div>
       <h2 class="pf-title" id="entry-3-title">Making Safe Decisions in the Field</h2>
       <div class="pf-meta">Personal project · Articulate Rise 360 · Fall 2026</div>
 
@@ -176,7 +198,7 @@
       <a class="pf-top" href="#top">Back to top</a>
     </article>
     <article class="pf-entry" id="entry-4" aria-labelledby="entry-4-title">
-      <div class="pf-kicker">4 &middot; App prototype</div>
+      <div class="pf-kicker">4 &middot; Product prototype</div>
       <h2 class="pf-title" id="entry-4-title">AcademiaConnect</h2>
       <div class="pf-meta">EDUC 761 · Spring 2026</div>
 
@@ -201,7 +223,7 @@
       <a class="pf-top" href="#top">Back to top</a>
     </article>
     <article class="pf-entry" id="entry-5" aria-labelledby="entry-5-title">
-      <div class="pf-kicker">5 &middot; Published article</div>
+      <div class="pf-kicker">5 &middot; Opinion piece on AI in Education</div>
       <h2 class="pf-title" id="entry-5-title">Towards a Brighter Future: Innovation and AI in the Education Sector</h2>
       <div class="pf-meta">NSDC Connect · Vol. 1, Issue 7 · March 2024 · pp. 21–23</div>
 
@@ -225,8 +247,8 @@
       <a class="pf-top" href="#top">Back to top</a>
     </article>
 
-    <div class="pf-entry" id="in-progress" style="padding-bottom:0;">
-      <div class="pf-label">On the way</div>
+    <div class="pf-entry" id="in-progress">
+      <div class="pf-label">Upcoming works</div>
       <div class="pf-soon-row">
         <div><div class="pf-kicker">In progress</div><div class="pf-soon-name">RE4M Framework Paper</div></div>
         <div class="pf-soon-desc">A metacognitive framework addressing cognitive offloading in the context of AI use.</div>
@@ -251,6 +273,46 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var hdr = document.querySelector('.topnav');
+  var menu = document.getElementById('portfolio-menu');
+  if (!hdr || !menu) return;
+  var list = menu.querySelector('ol');
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var current = -2, ticking = false;
+
+  function measure(){ document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
+
+  function update(){
+    ticking = false;
+    var line = hdr.offsetHeight + 28, idx = -1;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
+    if (idx === current) return;
+    current = idx;
+    links.forEach(function(a, i){
+      if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (idx >= 0 && list.scrollWidth > list.clientWidth){
+      var a = links[idx];
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+
+  function onScroll(){ if (!ticking){ ticking = true; window.requestAnimationFrame(update); } }
+
+  measure(); update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function(){ measure(); update(); });
+  window.addEventListener('load', function(){ measure(); update(); });
+})();
+</script>
 
 </body>
 </html>

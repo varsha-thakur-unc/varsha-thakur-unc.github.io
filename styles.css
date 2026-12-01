@@ -1,11 +1,14 @@
 :root{
-  --bg: #F7F6F3;
+  --bg: #FFFFFF;
   --bg-alt: #EEEDE7;
   --ink: #1A1A1A;
   --ink-soft: #5C6670;
   --accent: #7A2616;
   --accent-light: #8F3323;
   --rule: #DEDCD4;
+  --teal-dark: #1E4949;
+  --teal-light: #519DA2;
+  --teal-text: #A9D6D8;
   --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -319,4 +322,18 @@ a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 @media (min-width: 1800px){
   .contact-cta{ font-size: 28px; }
+}
+
+/* ===== white background and Cerulean Ember top bar ===== */
+.topnav{ background: linear-gradient(to right, #4A0404 0 25%, #963530 25% 50%, #1E4949 50% 75%, #519DA2 75% 100%); border-bottom: none; backdrop-filter: none; }
+.topnav-name, .topnav-name.active{ color: #fff; }
+.nav-btn{ background: #fff; color: #1A1A1A; border: 2px solid #fff; padding: 6px 13px; font-weight: 600; }
+.nav-btn:hover, .nav-btn:focus-visible{ background: #1A1A1A; color: #fff; border-color: #fff; }
+.nav-btn.active{ background: #1A1A1A; color: #fff; border-color: #fff; }
+
+/* phones: keep the top bar to one slim row */
+@media (max-width: 640px){
+  .topnav-inner{ padding: 10px 12px; gap: 8px; }
+  .topnav-links{ flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
+  .nav-btn{ font-size: 12px; padding: 5px 9px; }
 }

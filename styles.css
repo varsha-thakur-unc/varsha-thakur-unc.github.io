@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
 :root{
   --bg: #FFFFFF;
   --bg-alt: #EEEDE7;
@@ -9,8 +11,8 @@
   --teal-dark: #1E4949;
   --teal-light: #519DA2;
   --teal-text: #A9D6D8;
-  --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --sans: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 .hero-photo{ width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: top; margin-bottom: 28px; border: 1px solid var(--rule); }
 
@@ -337,3 +339,19 @@ a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
   .topnav-links{ flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
   .nav-btn{ font-size: 12px; padding: 5px 9px; }
 }
+
+/* ===== fonts: Libre Baskerville for the name, statement, headings, project titles and why it matters; Source Sans 3 for everything else ===== */
+/* name */
+.hero-title{ font-family: var(--serif); font-weight: 700; }
+/* homepage statement: the line under the name and the paragraph below it */
+#hero > h2{ font-family: var(--serif); font-weight: 400 !important; }
+.hero-sub{ font-family: var(--serif); font-weight: 400; }
+/* why it matters */
+.pf-why .pf-text{ font-family: var(--serif); font-weight: 400; }
+/* navigation */
+.topnav-name, .nav-btn{ font-weight: 500; }
+/* buttons and links */
+.cta-next, a.pf-btn, .resume-link, .proj-link, .pf-top, .contact-email, .social-links a{ font-family: var(--sans); font-weight: 600; }
+
+/* small phones: stop the About photo from pushing the page wider than the screen */
+@media (max-width: 640px){ .about-grid{ grid-template-columns: minmax(0, 1fr); } }
